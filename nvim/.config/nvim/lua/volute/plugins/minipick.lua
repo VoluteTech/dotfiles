@@ -1,15 +1,18 @@
 local MiniPick = require("mini.pick")
-
 MiniPick.setup()
 
-vim.keymap.set("n", "<leader>pf", function ()
-  MiniPick.builtin.files()
-end, { desc = "Open global file picker" } )
+-- Use mini.pick for vim.ui.select (LSP code actions, etc.)
+vim.ui.select = MiniPick.ui_select
 
-vim.keymap.set("n", "<leader>ps", function ()
+local map = function(lhs, rhs, desc)
+  vim.keymap.set("n", lhs, rhs, { desc = desc })
+end
+
+map("<leader>pf", MiniPick.builtin.files, "Find files")
+map("<leader>ps", MiniPick.builtin.grep_live, "Live grep")
+map("<leader>fc", function()
   MiniPick.builtin.grep({ pattern = vim.fn.expand("<cword>") })
-end, { desc = "Word search" } )
-
-vim.keymap.set('n', '<leader>vh', function()
-  MiniPick.builtin.help()
-end, { desc = "Mini Help"})
+end, "Grep word under cursor")
+map("<leader>pb", MiniPick.builtin.buffers, "Buffers")
+map("<leader>vh", MiniPick.builtin.help, "Help tags")
+map("<leader>pr", MiniPick.builtin.resume, "Resume last picker")

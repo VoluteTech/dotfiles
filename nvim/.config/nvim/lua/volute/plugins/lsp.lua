@@ -1,9 +1,29 @@
 require("mason").setup()
 require("mason-lspconfig").setup({
-  ensure_installed = { "ts_ls", "gopls", "lua_ls", "tailwindcss", "emmet_ls" },
+  ensure_installed = { "ts_ls", "gopls", "lua_ls", "tailwindcss", "emmet_ls", "angularls" },
 })
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+vim.lsp.config('angularls', {
+  capabilities = capabilities,
+  on_attach = function(client)
+    client.server_capabilities.renameProvider = false
+  end,
+})
+
+vim.filetype.add({
+  extension = {
+    html = function(path)
+      if vim.fs.root(path, { 'angular.json', 'nx.json' }) then
+        return 'htmlangular'
+      end
+      return 'html'
+    end,
+  },
+})
+
+vim.treesitter.language.register('angular', 'htmlangular')
 
 vim.lsp.config('lua_ls', {
   cmd = { 'lua-language-server' },
@@ -51,7 +71,7 @@ vim.lsp.config('ts_ls', {
 
 vim.lsp.config('tailwindcss', {
   cmd = { 'tailwindcss-language-server', '--stdio' },
-  filetypes = { 'html', 'css', 'javascriptreact', 'typescriptreact' },
+  filetypes = { 'html', 'htmlangular', 'css', 'javascriptreact', 'typescriptreact' },
   root_markers = { 'tailwind.config.js', 'tailwind.config.ts', 'postcss.config.js' },
   capabilities = capabilities,
 })
@@ -62,7 +82,7 @@ vim.lsp.config('sqls', {
 
 vim.lsp.config('emmet_ls', {
   capabilities = capabilities,
-  filetypes = { "html", "css", "typescriptreact", "javascriptreact", "markdown" },
+  filetypes = { "html", "htmlangular", "css", "typescriptreact", "javascriptreact", "markdown" },
   init_options = {
     html = {
       options = {
@@ -74,7 +94,7 @@ vim.lsp.config('emmet_ls', {
   },
 })
 
-vim.lsp.enable({ 'lua_ls', 'gopls', 'ts_ls', 'tailwindcss', 'sqls', 'emmet_ls' })
+vim.lsp.enable({ 'lua_ls', 'gopls', 'ts_ls', 'tailwindcss', 'sqls', 'emmet_ls', 'angularls' })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
