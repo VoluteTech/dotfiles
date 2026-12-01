@@ -1,6 +1,6 @@
 require("mason").setup()
 require("mason-lspconfig").setup({
-  ensure_installed = { "ts_ls", "gopls", "lua_ls", "tailwindcss", "emmet_ls", "angularls" },
+  ensure_installed = { "ts_ls", "gopls", "lua_ls", "tailwindcss", "emmet_ls", "angularls", "zls" },
 })
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -94,7 +94,14 @@ vim.lsp.config('emmet_ls', {
   },
 })
 
-vim.lsp.enable({ 'lua_ls', 'gopls', 'ts_ls', 'tailwindcss', 'sqls', 'emmet_ls', 'angularls' })
+vim.lsp.config('zls', {
+  cmd = { 'zls' },
+  filetypes = { 'zig', 'zir' },
+  root_markers = { 'zls.json', 'build.zig', '.git' },
+  capabilities = capabilities,
+})
+
+vim.lsp.enable({ 'lua_ls', 'gopls', 'ts_ls', 'tailwindcss', 'sqls', 'emmet_ls', 'angularls', 'zls' })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)

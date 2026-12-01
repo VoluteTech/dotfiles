@@ -19,9 +19,11 @@ vim.keymap.set("v", "<leader>x", ":lua<CR>")
 vim.keymap.set("n", "<M-j>", "<cmd>cnext<CR>")
 vim.keymap.set("n", "<M-k>", "<cmd>cprev<CR>")
 
--- Tmux sessionizer
-vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
-vim.keymap.set("n", "<M-h>", "<cmd>silent !tmux neww tmux-sessionizer -s 0<CR>")
-vim.keymap.set("n", "<M-t>", "<cmd>silent !tmux neww tmux-sessionizer -s 1<CR>")
-vim.keymap.set("n", "<M-n>", "<cmd>silent !tmux neww tmux-sessionizer -s 2<CR>")
-vim.keymap.set("n", "<M-s>", "<cmd>silent !tmux neww tmux-sessionizer -s 3<CR>")
+-- Diagnostics with the quickfix list
+vim.keymap.set("n", "<leader>lq", function()
+  vim.fn.setqflist(vim.diagnostic.toqflist(vim.diagnostic.get(0, {
+    severity = vim.diagnostic.severity.ERROR
+  })), "r")
+  vim.cmd.copen()
+end, { desc = "Open errors of the current buffer in the quickfix list" })
+

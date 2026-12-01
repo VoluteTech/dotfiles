@@ -1,3 +1,9 @@
+-- Undo history
+vim.o.undofile = true
+vim.opt.undodir = vim.fn.stdpath("state") .. "/undo"
+vim.opt.undolevels = 10000
+vim.opt.undoreload = 100000
+
 vim.g.netrw_browse_split = 0
 vim.g.netrw_banner = 0
 vim.g.netrw_winsize = 25

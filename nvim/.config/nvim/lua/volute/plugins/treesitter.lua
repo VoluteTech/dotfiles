@@ -17,6 +17,7 @@ local ensureInstalled = {
   "jsdoc",
   "bash",
   "go",
+  "zig",
   -- "norg",
   -- "norg_meta",
 }
