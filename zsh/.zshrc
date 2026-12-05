@@ -89,5 +89,7 @@ eval "$(mise activate zsh)"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 
-# Load Angular CLI autocompletion.
-source <(ng completion script)
+# Load Angular CLI autocompletion if installed for the active mise node
+if mise which ng >/dev/null 2>&1; then
+    source <(ng completion script)
+fi
