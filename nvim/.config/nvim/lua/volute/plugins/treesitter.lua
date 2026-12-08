@@ -11,6 +11,7 @@ local ensureInstalled = {
   "vimdoc",
   "javascript",
   "typescript",
+  "vue",
   "c",
   "lua",
   "rust",

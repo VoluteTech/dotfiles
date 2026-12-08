@@ -1,6 +1,6 @@
 require("mason").setup()
 require("mason-lspconfig").setup({
-  ensure_installed = { "ts_ls", "gopls", "lua_ls", "tailwindcss", "emmet_ls", "angularls", "zls" },
+  ensure_installed = { "ts_ls", "gopls", "lua_ls", "tailwindcss", "emmet_ls", "angularls", "zls", "vue_ls" },
 })
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -64,9 +64,18 @@ vim.lsp.config('gopls', {
 
 vim.lsp.config('ts_ls', {
   cmd = { 'typescript-language-server', '--stdio' },
-  filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
+  filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },
   root_markers = { 'tsconfig.json', 'package.json', '.git' },
   capabilities = capabilities,
+  init_options = {
+    plugins = {
+      {
+        name = '@vue/typescript-plugin',
+        location = vim.fn.stdpath('data') .. '/mason/packages/vue-language-server/node_modules/@vue/language-server',
+        languages = { 'vue' },
+      },
+    },
+  },
 })
 
 vim.lsp.config('tailwindcss', {
@@ -101,7 +110,7 @@ vim.lsp.config('zls', {
   capabilities = capabilities,
 })
 
-vim.lsp.enable({ 'lua_ls', 'gopls', 'ts_ls', 'tailwindcss', 'sqls', 'emmet_ls', 'angularls', 'zls' })
+vim.lsp.enable({ 'lua_ls', 'gopls', 'ts_ls', 'tailwindcss', 'sqls', 'emmet_ls', 'angularls', 'zls', 'vue_ls' })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
@@ -118,6 +127,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end, opts)
     vim.keymap.set("n", "]d", function()
       vim.diagnostic.jump({ count = 1, float = true })
+    end, opts)
+    vim.keymap.set("n", "<leader>lq", function()
+      vim.diagnostic.setqflist({ bufnr = args.buf, severity = vim.diagnostic.severity.ERROR, open = true })
     end, opts)
   end,
 })
